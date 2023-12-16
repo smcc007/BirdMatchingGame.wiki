@@ -51,4 +51,9 @@ For a binary (base 2) system with 3 positions, here are all the permutations cou
 |100|.|99|
 
 Looking at this table, you can see a simple pattern emerging.
-The largest number can be summarized as follows:  $` base^{space} -1 `$.
+The largest number can be summarized as follows:  $` base^{positions} -1 `$.
+
+So for our case, $`base = 4$` and $`positions = 9$'
+$` 4^{9} -1 = 262,143 `$ distinct configurations.
+
+*But wait! There's more:
