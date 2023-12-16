@@ -53,7 +53,35 @@ For a binary (base 2) system with 3 positions, here are all the permutations cou
 Looking at this table, you can see a simple pattern emerging.
 The largest number can be summarized as follows:  $` base^{positions} -1 `$.
 
-So for our case, $`base = 4$` and $`positions = 9$'
-$` 4^{9} -1 = 262,143 `$ distinct configurations.
+So for our case, $`base = 4$` and $`positions = 9$`
+$` 4^9 -1 = 262,143 `$ distinct configurations.
 
-*But wait! There's more:
+## But wait! There's more:
+There are 262, 143 configurations for a single 9x1 row.
+However, given each card has different bird parts on it, its position in that 1x9 row is also important.
+
+So this configuration: |1|2|3|4|5|6|7|8|9| has 262, 143 combinations.
+This configuration:    |1|3|2|4|5|6|7|8|9| also has 262, 143 combinations.
+And also this          |9|3|2|4|5|6|7|8|2| also has 262, 143 combinations
+
+etc., etc.
+
+2.) Calculate the total number of permutations for the cards position.
+This is a basic statistic calculation called "permutations" and is calculated using the factorial operator "!".
+
+For a set of 9, elements the total number of permutations is $` 9! = 9*8*7*6*5*4*3*2*1 = 362,880 `$
+
+For a grand total of: 95, 126, 451, 840 distinct combinations. This certainly explains why someone buried this puzzle in the bottom of a chest and why I haven't solved it on a weekend at the cottage.
+
+## Caveats(There must always some.):
+With the brute force approach I have ignored symmetry of the configurations that would reduce the solution space.
+I did say, I was calculating the upper bound tough.Feel free to to scroll up and check for yourself.
+
+Phew, I got out of that mathematical quagmire. From this simple example though:
+|1|2|3|4|5|6|7|8|9|
+|9|8|7|6|5|4|3|2|1|
+
+will yield the same result. If the solution exists in one, then it exists in the other. 
+
+I'm not sure how to systematically identify these types of symmetries. The target at the moment is to enforce brute force.
+
